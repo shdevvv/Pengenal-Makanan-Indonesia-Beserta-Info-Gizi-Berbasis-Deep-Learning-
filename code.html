@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NusaGizi AI — Pengenal Makanan Indonesia &amp; Info Gizi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#00E599',
+        'success': '#007A55',
+        'warning': '#B45309',
+        'light-primary': '#005F41',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#007A55',
+        'light-on-primary-container': '#A3FFD2',
+        'light-secondary': '#436654',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2E8D3',
+        'light-on-secondary-container': '#476A58',
+        'light-tertiary': '#8A3936',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A8504C',
+        'light-on-tertiary-container': '#FFE7E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF5',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F6FBF5',
+        'light-surface-dim': '#D6DBD6',
+        'light-surface-bright': '#F6FBF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EF',
+        'light-surface-container': '#EAEFEA',
+        'light-surface-container-high': '#E5E9E4',
+        'light-surface-container-highest': '#DFE4DE',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#D9E6DC',
+        'light-on-surface-variant': '#3E4943',
+        'light-outline': '#6E7A72',
+        'light-outline-variant': '#BDC9C1',
+        'light-inverse-surface': '#2C322E',
+        'light-inverse-on-surface': '#EDF2EC',
+        'light-inverse-primary': '#79D9AD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#79D9AD',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#007A55',
+        'dark-on-primary-container': '#A3FFD2',
+        'dark-secondary': '#A9CFBA',
+        'dark-on-secondary': '#143728',
+        'dark-secondary-container': '#2E5040',
+        'dark-on-secondary-container': '#9CC1AC',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#5D1717',
+        'dark-tertiary-container': '#A8504C',
+        'dark-on-tertiary-container': '#FFE7E5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1412',
+        'dark-on-background': '#DFE4DE',
+        'dark-surface': '#0F1412',
+        'dark-surface-dim': '#0F1412',
+        'dark-surface-bright': '#353A37',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#262B28',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DE',
+        'dark-surface-variant': '#3E4943',
+        'dark-on-surface-variant': '#BDC9C1',
+        'dark-outline': '#88948C',
+        'dark-outline-variant': '#3E4943',
+        'dark-inverse-surface': '#DFE4DE',
+        'dark-inverse-on-surface': '#2C322E',
+        'dark-inverse-primary': '#006C4B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"Titillium Web"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Titillium+Web:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .gradcam-overlay {
+      background: radial-gradient(circle at 52% 54%, rgba(0, 229, 153, 0.42) 0%, rgba(0, 95, 65, 0.28) 38%, rgba(24, 29, 26, 0.08) 72%, transparent 100%);
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Shell -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">center_focus_strong</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">NusaGizi AI</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">v1.0 · TKPI</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Pengenal Makanan Indonesia &amp; Perkiraan Gizi Resmi Kemenkes
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-open-classes" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Daftar 10 Makanan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Input Foto, Kamera, Pratinjau & Foto Contoh -->
+        <section class="lg:col-span-5 flex flex-col gap-gutter-md" aria-label="Input dan Pratinjau Foto">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                  Unggah Foto Makanan
+                </h1>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Pilih foto hidangan dari galeri atau kamera untuk mengenali jenis makanan dan menghitung gizinya.
+                </p>
+              </div>
+            </header>
+
+            <!-- Dropzone + Camera Actions -->
+            <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Seret &amp; lepas foto makanan di sini</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Format JPG, JPEG, PNG · Maks 200 MB</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-1">
+                <label class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Pilih File</span>
+                  <input id="file-input" type="file" accept="image/jpeg,image/png,image/jpg" class="sr-only">
+                </label>
+
+                <button id="btn-camera" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Ambil dari Kamera</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pratinjau Foto Aktif -->
+            <div id="preview-container" class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span id="preview-filename" class="font-mono text-mono-sm" data-design-text-token="mono-sm">rendang_kantin.jpg (1.4 MB)</span>
+                  <button id="btn-clear-photo" type="button" aria-label="Hapus foto terpilih" class="inline-flex items-center justify-center hover:text-light-error shrink-0">
+                    <span class="material-symbols-outlined text-body-md">close</span>
+                  </button>
+                </span>
+
+                <button id="btn-gradcam-toggle" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Grad-CAM</span>
+                </button>
+              </div>
+
+              <div class="relative overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-low aspect-[4/3]">
+                <img id="preview-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDtrCy1Er_EV1p-MbentP-QnFfZN-L5qbdiKTR5bIQa2P0xm0xMRxRS72STcLsWzMph2ycNQiZQjVZxb6SPYLUldI11tj8OYKfRWgxJ-lN3SBHsCsVDYNtWltTDR1fRhR2dtlc7sSO2bIH9SoUBSuczUxY7vrNxPA2Cd9ExS1EZepkJZsNLnJUCRUDda-nPcVfzvIKNzgTIj0BsDV8XM9WmrXh9dvYtWQ11ecGesSI8QRhszwm9l4g" alt="Pratinjau foto makanan yang akan dianalisis" class="w-full h-full object-cover">
+                <div id="gradcam-layer" class="hidden absolute inset-0 gradcam-overlay pointer-events-none">
+                  <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm">
+                    Fokus Model (Grad-CAM): Area tekstur bumbu &amp; lauk utama
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-analyze" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Analisis Makanan</span>
+              </button>
+            </div>
+
+            <!-- Empty State when cleared -->
+            <div id="empty-preview" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">image_search</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Belum ada foto dipilih. Pilih file, gunakan kamera, atau klik salah satu foto contoh di bawah.
+              </p>
+            </div>
+          </article>
+
+          <!-- Foto Contoh Cepat (termasuk uji threshold non-makanan) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Coba Foto Contoh</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Simulasi Uji Cepat</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <button type="button" data-sample="rendang" class="sample-btn group rounded border border-light-primary bg-light-surface-container-low p-1.5 text-left flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtrCy1Er_EV1p-MbentP-QnFfZN-L5qbdiKTR5bIQa2P0xm0xMRxRS72STcLsWzMph2ycNQiZQjVZxb6SPYLUldI11tj8OYKfRWgxJ-lN3SBHsCsVDYNtWltTDR1fRhR2dtlc7sSO2bIH9SoUBSuczUxY7vrNxPA2Cd9ExS1EZepkJZsNLnJUCRUDda-nPcVfzvIKNzgTIj0BsDV8XM9WmrXh9dvYtWQ11ecGesSI8QRhszwm9l4g" alt="Contoh Rendang" class="w-full h-16 object-cover rounded-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Rendang</span>
+              </button>
+              <button type="button" data-sample="soto" class="sample-btn group rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary p-1.5 text-left flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQeo2gipa41cMBM3FHEHG8Mkh8wG85rxN3DmsmYcsMxfVRJhW01b-0wDs9T-8BJlXXelJjUREeqVkYgqAvmoOogPj2ulFEMen9SHBarceXuCRajzVJuM85n410tALBPEmwlQH63M-JizsBqgJX5VJVLLicvzYqrxv0PWjUb-9u5rdwvh_Ni8luHTG3u-6ZhvTK-ewpZVl7n2cVHbKSecBm_KcpMnXtD9JQUh44g7XbqPAJqw" alt="Contoh Soto Ayam" class="w-full h-16 object-cover rounded-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Soto</span>
+              </button>
+              <button type="button" data-sample="bakso" class="sample-btn group rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary p-1.5 text-left flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJK1mfmeJ8yhUt5pqqEBApVaYDyDvhA7XMxI-59Ihl55Al3pxldqZeHoxHWLWRKhy3PtDeP-MLjv1Z0ZoeyxpIbPu7VzlN_WlRHFj-C15GMnTBDEFwLNGz1dmXSHXR4axE26QrgEOusYuftsmsF8N6Oe1934vo0B1zI6pypDjI6l_cMqZjVVZoSjCmmdgTQL2UAqnyquhMvksccmj_ETwqQhob-itric8ToYPLzDCfWtySCS8C" alt="Contoh Bakso" class="w-full h-16 object-cover rounded-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bakso</span>
+              </button>
+              <button type="button" data-sample="nonfood" class="sample-btn group rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-error p-1.5 text-left flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5Dfo6o5y-BdJitx4v1VjfZDPqcWPnhStRMKpyVNpxMVP1uYEkg0kSchSiwpayOL1CkLXNPqKCUuEs3kDciOG1kICu4X1k6YhOO3jJprf3LTxGNCfqYXYre__Bwuabl66uZDFbIy1jlEFn6gHCq16Se_6efOFgmSI5ll86qVkyDD5qBdbkp5yktghtJD-t0zHNb17hSeIK_GOQzccIJYp6w68FGFDIWPcjSgj9_C3R2ZARVuLHBkk" alt="Contoh Non-Makanan" class="w-full h-16 object-cover rounded-sm">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bukan Makanan</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tips Foto -->
+          <div role="note" data-component-id="alert-tips" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">tips_and_updates</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <strong class="text-light-on-surface">Petunjuk foto:</strong> Pastikan satu foto hanya berisi satu jenis makanan dengan cahaya yang cukup agar prediksi akurat.
+            </p>
+          </div>
+        </section>
+
+        <!-- Right Column: Hasil Identifikasi, Info Gizi TKPI & Umpan Balik -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md" aria-label="Hasil Identifikasi dan Informasi Gizi">
+
+          <!-- STATE 3A: Model Yakin -->
+          <div id="state-confident" class="flex flex-col gap-gutter-md">
+            <!-- Kartu Hasil Identifikasi -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      Prediksi Yakin
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ambang batas: 50%</span>
+                  </div>
+                  <h2 id="result-food-name" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                    Rendang
+                  </h2>
+                </div>
+
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-right">
+                  <span class="block font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Keyakinan Model</span>
+                  <span id="result-confidence" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">92.4%</span>
+                </div>
+              </header>
+
+              <!-- Top-3 Prediksi -->
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tiga Prediksi Teratas</h3>
+                <div id="top3-list" class="flex flex-col gap-gutter-sm">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </article>
+
+            <!-- Kartu Informasi Gizi TKPI -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Perkiraan Nilai Gizi</h2>
+                  <p id="tkpi-ref-code" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Referensi: TKPI Kemenkes (panganku.org) · Kode Bahan: FP012
+                  </p>
+                </div>
+                <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Data Resmi TKPI</span>
+                </span>
+              </header>
+
+              <!-- Pemilih Berat Porsi -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Perkiraan berat porsi:</span>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <button type="button" data-portion="50" class="portion-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums hover:border-light-primary">50 g</button>
+                  <button type="button" data-portion="100" class="portion-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-mono text-mono-sm tabular-nums">100 g</button>
+                  <button type="button" data-portion="150" class="portion-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums hover:border-light-primary">150 g</button>
+                  <button type="button" data-portion="200" class="portion-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums hover:border-light-primary">200 g</button>
+                  <div class="flex items-center gap-1 ml-1">
+                    <label for="custom-portion" class="sr-only">Berat porsi kustom (gram)</label>
+                    <input id="custom-portion" type="number" min="10" max="1000" step="10" placeholder="Lainnya" class="w-24 px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">g</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabel Gizi -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-3">
+                        <span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">Kandungan Gizi</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-3 text-right">
+                        <span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">Per 100 g</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-3 text-right">
+                        <span id="table-portion-header" class="font-label text-label-md text-light-primary uppercase" data-design-text-token="label-md">Porsi Dipilih (100 g)</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="nutrition-tbody" class="divide-y divide-light-outline-variant">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Catatan Perkiraan -->
+              <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Catatan: angka ini hanya perkiraan berdasarkan TKPI Kemenkes, bukan hasil menimbang makanan di foto. Resep dan porsi tiap warung dapat berbeda.
+                </p>
+              </div>
+            </article>
+
+            <!-- Kartu Umpan Balik User Testing -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Umpan Balik Pengguna</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Apakah tebakan model sudah sesuai dengan makanan di foto Anda?
+                  </p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">feedback_log.csv</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="btn-fb-yes" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Ya, Benar</span>
+                </button>
+                <button id="btn-fb-no" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-error hover:text-light-error transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_down</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak, Salah</span>
+                </button>
+              </div>
+
+              <!-- Form koreksi bila salah -->
+              <div id="fb-correction-box" class="hidden flex flex-col gap-gutter-sm pt-2 border-t border-light-outline-variant">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="flex flex-col gap-1">
+                    <label for="fb-actual-food" class="font-label text-label-md text-light-on-surface">Makanan sebenarnya</label>
+                    <select id="fb-actual-food" class="rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                      <option value="Bakso">Bakso</option>
+                      <option value="Bebek Betutu">Bebek Betutu</option>
+                      <option value="Gado-gado">Gado-gado</option>
+                      <option value="Gudeg">Gudeg</option>
+                      <option value="Nasi Goreng">Nasi Goreng</option>
+                      <option value="Pempek">Pempek</option>
+                      <option value="Rawon">Rawon</option>
+                      <option value="Rendang">Rendang</option>
+                      <option value="Sate">Sate</option>
+                      <option value="Soto">Soto</option>
+                      <option value="Lainnya">Lainnya (di luar daftar)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="fb-comment" class="font-label text-label-md text-light-on-surface">Komentar (opsional)</label>
+                    <input id="fb-comment" type="text" placeholder="Contoh: kuahnya gelap / foto buram" class="rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </div>
+                <div class="flex justify-end">
+                  <button id="btn-fb-submit" type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                    Kirim Umpan Balik
+                  </button>
+                </div>
+              </div>
+
+              <div id="fb-saved-banner" class="hidden flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                <span id="fb-saved-text" class="font-body text-body-md" data-design-text-token="body-md">Terima kasih! Umpan balik berhasil dicatat ke feedback_log.csv.</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- STATE 3B: Model Ragu / Di Bawah Ambang Batas -->
+          <div id="state-uncertain" class="hidden flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-error-container border border-light-error text-light-on-error-container">
+                <span class="material-symbols-outlined text-light-on-error-container text-title-lg shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-light-on-error-container" data-design-text-token="title-lg">
+                    Makanan tidak dikenali dengan yakin
+                  </h2>
+                  <p class="font-mono text-mono-sm text-light-on-error-container tabular-nums" data-design-text-token="mono-sm">
+                    Keyakinan tertinggi: 34.0% (di bawah ambang batas 50%)
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kemungkinan penyebab:</h3>
+                <ul class="list-disc pl-5 flex flex-col gap-1 font-body text-body-md text-light-on-surface-variant">
+                  <li>Foto bukan makanan atau hidangan belum termasuk dalam 10 kelas dataset aplikasi.</li>
+                  <li>Terdapat lebih dari satu jenis makanan dalam satu piring.</li>
+                  <li>Pencahayaan foto terlalu gelap, buram, atau sudut pengambilan kurang jelas.</li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-2">
+                <button id="btn-retry-photo" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-lg">Coba Foto Lain</span>
+                </button>
+                <button id="btn-uncertain-classes" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+                  <span data-design-text-token="label-lg">Lihat Daftar Makanan yang Dikenali</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- Modal Daftar 10 Makanan yang Dikenali -->
+    <div id="classes-modal" class="hidden fixed inset-0 z-30 bg-light-scrim/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 id="modal-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            10 Kelas Makanan yang Dikenali
+          </h2>
+          <button id="btn-close-modal" type="button" aria-label="Tutup daftar makanan" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Model dilatih menggunakan dataset <em>Indonesian Food Image</em> (Mendeley Data, CC BY 4.0) dengan 10 kelas berikut:
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">1. Bakso</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">2. Bebek Betutu</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">3. Gado-gado</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">4. Gudeg</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">5. Nasi Goreng</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">6. Pempek</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">7. Rawon</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">8. Rendang</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">9. Sate</span>
+          <span class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface">10. Soto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="04b0976d479b703e===../../images/rendang_sample.jpg|||636d4f3d1a5727ec===../../images/soto_sample.jpg|||34c09bc292178322===../../images/bakso_sample.jpg|||5bb8bf6b4e3b2e1f===../../images/nonfood_sample.jpg">
+    const SAMPLES = {
+      rendang: {
+        filename: 'rendang_kantin.jpg (1.4 MB)',
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrDtrCy1Er_EV1p-MbentP-QnFfZN-L5qbdiKTR5bIQa2P0xm0xMRxRS72STcLsWzMph2ycNQiZQjVZxb6SPYLUldI11tj8OYKfRWgxJ-lN3SBHsCsVDYNtWltTDR1fRhR2dtlc7sSO2bIH9SoUBSuczUxY7vrNxPA2Cd9ExS1EZepkJZsNLnJUCRUDda-nPcVfzvIKNzgTIj0BsDV8XM9WmrXh9dvYtWQ11ecGesSI8QRhszwm9l4g',
+        confident: true,
+        name: 'Rendang',
+        confidence: 92.4,
+        tkpiCode: 'TKPI Kemenkes (panganku.org) · Kode Bahan: FP012',
+        top3: [
+          { label: 'Rendang', score: 92.4 },
+          { label: 'Bebek Betutu', score: 5.1 },
+          { label: 'Rawon', score: 1.5 }
+        ],
+        per100g: { energi: 193, protein: 22.6, lemak: 7.9, karbohidrat: 7.8, serat: 1.4 }
+      },
+      soto: {
+        filename: 'soto_ayam_siang.jpg (1.1 MB)',
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrDQeo2gipa41cMBM3FHEHG8Mkh8wG85rxN3DmsmYcsMxfVRJhW01b-0wDs9T-8BJlXXelJjUREeqVkYgqAvmoOogPj2ulFEMen9SHBarceXuCRajzVJuM85n410tALBPEmwlQH63M-JizsBqgJX5VJVLLicvzYqrxv0PWjUb-9u5rdwvh_Ni8luHTG3u-6ZhvTK-ewpZVl7n2cVHbKSecBm_KcpMnXtD9JQUh44g7XbqPAJqw',
+        confident: true,
+        name: 'Soto',
+        confidence: 86.7,
+        tkpiCode: 'TKPI Kemenkes (panganku.org) · Kode Bahan: GP045',
+        top3: [
+          { label: 'Soto', score: 86.7 },
+          { label: 'Rawon', score: 8.2 },
+          { label: 'Bakso', score: 3.4 }
+        ],
+        per100g: { energi: 130, protein: 9.8, lemak: 5.4, karbohidrat: 10.5, serat: 0.9 }
+      },
+      bakso: {
+        filename: 'bakso_warung.jpg (1.2 MB)',
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrCJK1mfmeJ8yhUt5pqqEBApVaYDyDvhA7XMxI-59Ihl55Al3pxldqZeHoxHWLWRKhy3PtDeP-MLjv1Z0ZoeyxpIbPu7VzlN_WlRHFj-C15GMnTBDEFwLNGz1dmXSHXR4axE26QrgEOusYuftsmsF8N6Oe1934vo0B1zI6pypDjI6l_cMqZjVVZoSjCmmdgTQL2UAqnyquhMvksccmj_ETwqQhob-itric8ToYPLzDCfWtySCS8C',
+        confident: true,
+        name: 'Bakso',
+        confidence: 89.2,
+        tkpiCode: 'TKPI Kemenkes (panganku.org) · Kode Bahan: DP018',
+        top3: [
+          { label: 'Bakso', score: 89.2 },
+          { label: 'Soto', score: 6.5 },
+          { label: 'Rawon', score: 2.8 }
+        ],
+        per100g: { energi: 148, protein: 11.4, lemak: 6.2, karbohidrat: 11.6, serat: 0.7 }
+      },
+      nonfood: {
+        filename: 'meja_kampus.jpg (980 KB)',
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrB5Dfo6o5y-BdJitx4v1VjfZDPqcWPnhStRMKpyVNpxMVP1uYEkg0kSchSiwpayOL1CkLXNPqKCUuEs3kDciOG1kICu4X1k6YhOO3jJprf3LTxGNCfqYXYre__Bwuabl66uZDFbIy1jlEFn6gHCq16Se_6efOFgmSI5ll86qVkyDD5qBdbkp5yktghtJD-t0zHNb17hSeIK_GOQzccIJYp6w68FGFDIWPcjSgj9_C3R2ZARVuLHBkk',
+        confident: false,
+        name: 'Tidak Dikenali',
+        confidence: 34.0
+      }
+    };
+
+    let currentSampleKey = 'rendang';
+    let currentPortion = 100;
+
+    const previewImg = document.getElementById('preview-image');
+    const previewFilename = document.getElementById('preview-filename');
+    const previewContainer = document.getElementById('preview-container');
+    const emptyPreview = document.getElementById('empty-preview');
+    const stateConfident = document.getElementById('state-confident');
+    const stateUncertain = document.getElementById('state-uncertain');
+    const gradcamBtn = document.getElementById('btn-gradcam-toggle');
+    const gradcamLayer = document.getElementById('gradcam-layer');
+
+    function renderResult() {
+      const data = SAMPLES[currentSampleKey];
+      if (!data.confident) {
+        stateConfident.classList.add('hidden');
+        stateUncertain.classList.remove('hidden');
+        return;
+      }
+      stateUncertain.classList.add('hidden');
+      stateConfident.classList.remove('hidden');
+
+      document.getElementById('result-food-name').textContent = data.name;
+      document.getElementById('result-confidence').textContent = data.confidence.toFixed(1) + '%';
+      document.getElementById('tkpi-ref-code').textContent = 'Referensi: ' + data.tkpiCode;
+
+      const top3El = document.getElementById('top3-list');
+      top3El.innerHTML = data.top3.map((item, idx) => `
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-body-md">
+            <span class="font-body text-light-on-surface">${idx + 1}. ${item.label}</span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">${item.score.toFixed(1)}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full ${idx === 0 ? 'bg-light-primary' : 'bg-light-secondary'}" style="width: ${item.score}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      renderNutritionTable();
+    }
+
+    function renderNutritionTable() {
+      const data = SAMPLES[currentSampleKey];
+      if (!data || !data.confident) return;
+      const factor = currentPortion / 100;
+      document.getElementById('table-portion-header').textContent = `Porsi Dipilih (${currentPortion} g)`;
+
+      const rows = [
+        { label: 'Energi', unit: 'kkal', val: data.per100g.energi },
+        { label: 'Protein', unit: 'g', val: data.per100g.protein },
+        { label: 'Lemak', unit: 'g', val: data.per100g.lemak },
+        { label: 'Karbohidrat', unit: 'g', val: data.per100g.karbohidrat },
+        { label: 'Serat', unit: 'g', val: data.per100g.serat }
+      ];
+
+      document.getElementById('nutrition-tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td class="px-gutter-md py-3">
+            <span class="font-body text-body-md text-light-on-surface">${r.label}</span>
+          </td>
+          <td class="px-gutter-md py-3 text-right">
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${r.val.toFixed(1)} ${r.unit}</span>
+          </td>
+          <td class="px-gutter-md py-3 text-right">
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">${(r.val * factor).toFixed(1)} ${r.unit}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Sample selection
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSampleKey = btn.dataset.sample;
+        const data = SAMPLES[currentSampleKey];
+        previewImg.src = data.src;
+        previewFilename.textContent = data.filename;
+        previewContainer.classList.remove('hidden');
+        emptyPreview.classList.add('hidden');
+
+        document.querySelectorAll('.sample-btn').forEach(b => {
+          b.classList.remove('border-light-primary', 'bg-light-surface-container-low');
+          b.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+        });
+        btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+        btn.classList.add('border-light-primary', 'bg-light-surface-container-low');
+
+        document.getElementById('fb-correction-box').classList.add('hidden');
+        document.getElementById('fb-saved-banner').classList.add('hidden');
+        renderResult();
+      });
+    });
+
+    // Analyze button
+    document.getElementById('btn-analyze').addEventListener('click', renderResult);
+
+    // Clear photo
+    document.getElementById('btn-clear-photo').addEventListener('click', () => {
+      previewContainer.classList.add('hidden');
+      emptyPreview.classList.remove('hidden');
+    });
+
+    // File upload simulation
+    document.getElementById('file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        previewImg.src = ev.target.result;
+        previewFilename.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(1)} MB)`;
+        previewContainer.classList.remove('hidden');
+        emptyPreview.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Camera button triggers file input with capture hint
+    document.getElementById('btn-camera').addEventListener('click', () => {
+      document.getElementById('file-input').click();
+    });
+
+    // Grad-CAM toggle
+    gradcamBtn.addEventListener('click', () => {
+      const active = gradcamBtn.getAttribute('aria-pressed') === 'true';
+      gradcamBtn.setAttribute('aria-pressed', String(!active));
+      gradcamLayer.classList.toggle('hidden', active);
+      if (!active) {
+        gradcamBtn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+        gradcamBtn.classList.add('bg-light-primary', 'text-light-on-primary');
+      } else {
+        gradcamBtn.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+        gradcamBtn.classList.remove('bg-light-primary', 'text-light-on-primary');
+      }
+    });
+
+    // Portion chips
+    document.querySelectorAll('.portion-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentPortion = Number(chip.dataset.portion);
+        document.getElementById('custom-portion').value = '';
+        document.querySelectorAll('.portion-chip').forEach(c => {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        });
+        chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        renderNutritionTable();
+      });
+    });
+
+    document.getElementById('custom-portion').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      if (val >= 10) {
+        currentPortion = val;
+        document.querySelectorAll('.portion-chip').forEach(c => {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        });
+        renderNutritionTable();
+      }
+    });
+
+    // Feedback actions
+    document.getElementById('btn-fb-yes').addEventListener('click', () => {
+      document.getElementById('fb-correction-box').classList.add('hidden');
+      document.getElementById('fb-saved-text').textContent = 'Terima kasih! Konfirmasi "Benar" disimpan ke feedback_log.csv.';
+      document.getElementById('fb-saved-banner').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fb-no').addEventListener('click', () => {
+      document.getElementById('fb-saved-banner').classList.add('hidden');
+      document.getElementById('fb-correction-box').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fb-submit').addEventListener('click', () => {
+      const actual = document.getElementById('fb-actual-food').value;
+      document.getElementById('fb-correction-box').classList.add('hidden');
+      document.getElementById('fb-saved-text').textContent = `Koreksi ("${actual}") disimpan ke feedback_log.csv untuk error analysis.`;
+      document.getElementById('fb-saved-banner').classList.remove('hidden');
+    });
+
+    // Retry from uncertain state
+    document.getElementById('btn-retry-photo').addEventListener('click', () => {
+      document.querySelector('[data-sample="rendang"]').click();
+    });
+
+    // Modal 10 classes
+    const modal = document.getElementById('classes-modal');
+    document.getElementById('btn-open-classes').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('btn-uncertain-classes').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Initial render
+    renderResult();
+  </script>
+
+
+</body></html>

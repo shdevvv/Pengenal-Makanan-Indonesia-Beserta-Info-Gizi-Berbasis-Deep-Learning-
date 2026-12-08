@@ -1,0 +1,13 @@
+# Template gizi per 100 g; isi dan verifikasi angka serta referensi di panganku.org sebelum digunakan.
+# Kode/nama bahan dan nilai zat gizi tidak diisi agar tidak menyajikan angka perkiraan sebagai data resmi.
+makanan,kode_tkpi,nama_bahan_tkpi,energi,protein,lemak,karbohidrat,serat
+Bakso,,,,,,,
+Bebek Betutu,,,,,,,
+Gado-gado,,,,,,,
+Gudeg,,,,,,,
+Nasi Goreng,,,,,,,
+Pempek,,,,,,,
+Rawon,,,,,,,
+Rendang,,,,,,,
+Sate,,,,,,,
+Soto,,,,,,,

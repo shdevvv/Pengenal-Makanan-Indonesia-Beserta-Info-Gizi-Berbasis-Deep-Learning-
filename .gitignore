@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.streamlit/secrets.toml
+
+# Model terlatih dan dataset mentah berukuran besar
+models/*.keras
+models/*.h5
+models/*.tflite
+datasets/
+data/raw/

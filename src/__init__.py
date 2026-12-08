@@ -1,0 +1,1 @@
+"""Komponen aplikasi NusaGizi AI."""
