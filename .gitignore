@@ -7,7 +7,9 @@ env/
 .streamlit/secrets.toml
 
 # Model terlatih dan dataset mentah berukuran besar
+# best_model.keras SENGAJA tidak di-ignore supaya ikut ter-deploy (pastikan < 100 MB)
 models/*.keras
+!models/best_model.keras
 models/*.h5
 models/*.tflite
 datasets/

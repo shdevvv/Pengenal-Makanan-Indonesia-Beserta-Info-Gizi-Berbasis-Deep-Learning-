@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 from PIL import Image
 
-from src.feedback import save_feedback
+from src.feedback import FEEDBACK_PATH, save_feedback
 from src.inference import (
     CLASS_NAMES_PATH,
     load_class_names,
@@ -143,6 +143,17 @@ def _render_feedback(result: dict, source: str) -> None:
             st.session_state["show_feedback_correction"] = False
             st.success("Koreksi tersimpan di data/feedback_log.csv.")
 
+    # Di Streamlit Cloud file lokal bisa hilang saat aplikasi restart,
+    # jadi unduh log secara berkala selama user testing.
+    if FEEDBACK_PATH.is_file() and FEEDBACK_PATH.stat().st_size > 0:
+        st.download_button(
+            "Unduh log umpan balik (CSV)",
+            data=FEEDBACK_PATH.read_bytes(),
+            file_name="feedback_log.csv",
+            mime="text/csv",
+            key="download_feedback",
+        )
+
 
 def main() -> None:
     st.set_page_config(
@@ -210,7 +221,10 @@ def main() -> None:
                 type=["jpg", "jpeg", "png"],
                 key="photo_upload",
             )
-            camera_photo = st.camera_input("Ambil dari Kamera", key="camera_photo")
+            camera_photo = None
+            # Kamera hanya dibuka bila diminta, agar browser HP tidak langsung meminta izin kamera.
+            if st.toggle("Ambil foto dari kamera", key="use_camera"):
+                camera_photo = st.camera_input("Ambil dari Kamera", key="camera_photo")
 
             sample_choice = st.selectbox(
                 "Foto contoh cepat",
