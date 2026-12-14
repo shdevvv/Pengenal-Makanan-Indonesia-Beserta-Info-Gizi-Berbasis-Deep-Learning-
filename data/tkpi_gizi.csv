@@ -1,13 +1,13 @@
-# Template gizi per 100 g; isi dan verifikasi angka serta referensi di panganku.org sebelum digunakan.
-# Kode/nama bahan dan nilai zat gizi tidak diisi agar tidak menyajikan angka perkiraan sebagai data resmi.
+# Sumber resmi: Tabel Komposisi Pangan Indonesia (TKPI) Kemenkes RI via panganku.org (nilai per 100 g).
+# Catatan: Bebek Betutu menggunakan entri terdekat Bebek/itik daging panggang (FP0441); Soto menggunakan Soto madura masakan (FP0079); Pempek menggunakan Pempek kelesan masakan (GP0080).
 makanan,kode_tkpi,nama_bahan_tkpi,energi,protein,lemak,karbohidrat,serat
-Bakso,,,,,,,
-Bebek Betutu,,,,,,,
-Gado-gado,,,,,,,
-Gudeg,,,,,,,
-Nasi Goreng,,,,,,,
-Pempek,,,,,,,
-Rawon,,,,,,,
-Rendang,,,,,,,
-Sate,,,,,,,
-Soto,,,,,,,
+Bakso,FP0149,Bakso sapi,166,15.0,7.0,8.0,0.0
+Bebek Betutu,FP0441,"Bebek/itik, daging, panggang",426,19.0,36.0,6.0,0.0
+Gado-gado,DP0031,Gado-gado,137,6.0,3.0,21.0,1.0
+Gudeg,DP0032,"Gudeg, masakan",160,3.0,9.0,16.0,2.0
+Nasi Goreng,AP0447,Nasi goreng,240,2.0,12.0,29.0,0.0
+Pempek,GP0080,"Empek-empek/Pempek kelesan, masakan",211,12.0,6.0,26.0,0.0
+Rawon,FP0061,"Daging sapi, rawon, masakan",60,5.0,2.0,4.0,0.0
+Rendang,FP0062,"Daging sapi, rendang, masakan",193,22.0,7.0,7.0,0.0
+Sate,FP0461,Sate ayam,307,14.0,23.0,8.0,0.0
+Soto,FP0079,"Soto madura, masakan",60,3.0,4.0,1.0,0.0

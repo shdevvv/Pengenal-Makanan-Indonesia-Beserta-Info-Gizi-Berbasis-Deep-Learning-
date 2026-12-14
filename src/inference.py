@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ MODEL_PATH = PROJECT_ROOT / "models" / "best_model.keras"
 CLASS_NAMES_PATH = PROJECT_ROOT / "models" / "class_names.json"
 IMAGE_SIZE = (224, 224)
 CONFIDENCE_THRESHOLD = 0.50
+MODEL_LOAD_ERROR: str | None = None
+logger = logging.getLogger(__name__)
 
 
 def load_class_names(path: Path = CLASS_NAMES_PATH) -> list[str]:
@@ -43,17 +46,33 @@ def _load_model(model_path: str) -> Any | None:
     if not path.is_file():
         return None
 
-    import tensorflow as tf
+    try:
+        import tensorflow as tf
+    except ModuleNotFoundError as error:
+        if error.name not in {"tensorflow", "tensorflow.python"}:
+            raise
+        global MODEL_LOAD_ERROR
+        MODEL_LOAD_ERROR = (
+            "TensorFlow belum terpasang atau instalasinya tidak lengkap. "
+            "Jalankan pip install -r requirements.txt, lalu mulai ulang API."
+        )
+        logger.warning("Model tidak dapat dimuat: %s", error)
+        return None
 
     return tf.keras.models.load_model(path)
 
 
 def load_model(model_path: Path = MODEL_PATH) -> Any | None:
-    """Muat model Keras; kembalikan None hanya bila berkas belum tersedia."""
+    """Muat model Keras; kembalikan None bila model atau runtime belum tersedia."""
     resolved_path = model_path.resolve()
     if not resolved_path.is_file():
         return None
     return _load_model(str(resolved_path))
+
+
+def model_load_error() -> str | None:
+    """Jelaskan kenapa runtime model tidak tersedia, jika diketahui."""
+    return MODEL_LOAD_ERROR
 
 
 def _probabilities(output: Any, class_count: int) -> np.ndarray:
@@ -95,7 +114,7 @@ def _format_result(scores: np.ndarray, class_names: list[str], is_simulation: bo
     }
 
 
-def _simulate_prediction(
+def simulate_prediction(
     class_names: list[str], label: str, confidence: float
 ) -> dict:
     if label not in class_names:
@@ -118,7 +137,7 @@ def predict_image(
     model = load_model()
     if model is None:
         label = simulation_label or "Rendang"
-        return _simulate_prediction(class_names, label, simulation_confidence)
+        return simulate_prediction(class_names, label, simulation_confidence)
     if image is None:
         raise ValueError("Gambar diperlukan untuk menjalankan model terlatih.")
 
@@ -131,11 +150,11 @@ def make_gradcam_heatmap(
     image: Image.Image, model: Any | None = None, class_index: int | None = None
 ) -> np.ndarray:
     """Buat heatmap Grad-CAM dari layer konvolusi terakhir model."""
-    import tensorflow as tf
-
     active_model = model if model is not None else load_model()
     if active_model is None:
         raise ValueError("Grad-CAM tidak tersedia dalam mode simulasi.")
+
+    import tensorflow as tf
 
     conv_layers = [
         layer

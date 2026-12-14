@@ -1,52 +1,83 @@
-﻿# NusaGizi AI — Pengenal Makanan Indonesia & Info Gizi
+# NusaGizi AI — Pengenal Makanan Indonesia & Info Gizi
 
-Aplikasi web Streamlit untuk mencoba pengenalan 10 makanan Indonesia dan
-melihat perkiraan nilai gizi berdasarkan data TKPI yang Anda lengkapi.
+Aplikasi web dengan antarmuka React dan API Python untuk mencoba pengenalan
+10 makanan Indonesia, estimasi gizi TKPI, dan pencatatan umpan balik.
 
-## Instalasi
+## Prasyarat
 
-Gunakan Python 3.10 atau yang lebih baru, buat lingkungan virtual, lalu pasang
-dependensi:
+- Python 3.10–3.12
+- Node.js 20 atau lebih baru
+
+## Instalasi backend
+
+Dari folder proyek:
 
 ```powershell
-py -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Jalankan aplikasi dari folder proyek:
+Di Windows, jika instalasi TensorFlow gagal karena panjang path file, pindahkan
+proyek ke folder dengan path lebih pendek atau aktifkan dukungan Win32 Long
+Paths, lalu ulangi instalasi dependensi.
+
+Jalankan API:
 
 ```powershell
-streamlit run app.py
+uvicorn backend.main:app --reload
 ```
 
-Tanpa `models/best_model.keras`, aplikasi memakai prediksi simulasi yang
-ditandai di antarmuka. Untuk inferensi sebenarnya, letakkan model Keras yang
-outputnya mengikuti urutan kelas di `models/class_names.json`. Foto contoh
-opsional dapat diletakkan di `assets/samples/` sesuai nama pada README folder
-tersebut.
+API tersedia di `http://127.0.0.1:8000`; dokumentasi interaktif ada di
+`http://127.0.0.1:8000/docs`.
+
+## Instalasi frontend
+
+Di terminal lain:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Buka `http://127.0.0.1:5173`. Vite meneruskan permintaan `/api` ke backend
+lokal di port 8000.
+
+## Model inferensi
+
+Taruh model Keras terlatih di `models/best_model.keras`. Urutan output model
+harus sama dengan `models/class_names.json`, dan preprocessing di API harus
+disesuaikan dengan preprocessing saat training. Jika model atau runtime
+TensorFlow belum tersedia, API tetap berjalan dalam mode demo dan foto contoh
+menghasilkan simulasi. Foto unggahan tidak diberi prediksi simulasi; API
+mengembalikan pesan bahwa model belum siap sampai dependensi dan model tersedia.
 
 ## Data gizi
 
-`data/tkpi_gizi.csv` adalah template kosong per 100 g. Isi kode bahan dan
-angka zat gizi, lalu verifikasi setiap nilai melalui [Panganku](https://panganku.org/)
-sebelum dipakai. Nilai porsi dihitung secara proporsional dari nilai per 100 g;
-hasilnya perkiraan dan dapat berbeda dari resep atau porsi hidangan sebenarnya.
+`data/tkpi_gizi.csv` adalah template per 100 g. Isi kode bahan dan angka zat
+gizi, lalu verifikasi setiap nilai melalui [Panganku](https://panganku.org/)
+sebelum dipakai. Nilai porsi dihitung secara proporsional dan merupakan
+perkiraan, bukan hasil menimbang hidangan pada foto atau saran medis/diet.
 
 ## Dataset dan sitasi
 
 - Dataset gambar: *Indonesian Food Image*, Mendeley Data, lisensi CC BY 4.0.
-  Cantumkan sitasi/DOI dan versi dataset yang benar-benar digunakan pada
-  eksperimen atau publikasi proyek.
+  Gunakan DOI dan versi dataset yang benar-benar dipakai pada eksperimen.
 - Data komposisi pangan: Kementerian Kesehatan Republik Indonesia, *Tabel
   Komposisi Pangan Indonesia (TKPI)*, dirujuk melalui
-  [Panganku](https://panganku.org/). Verifikasi kode bahan dan angka terhadap
-  sumber tersebut sebelum mengisi CSV.
+  [Panganku](https://panganku.org/).
 
-## Struktur ringkas
+Dataset mentah berukuran besar disimpan lokal di `datasets/raw/` dan tidak
+disertakan di Git. Pembagian train/validation/test dapat disimpan di
+`datasets/processed/`.
 
-- `app.py`: antarmuka dua kolom, alur analisis, tabel gizi, dan umpan balik.
-- `src/inference.py`: preprocessing 224×224, inferensi Top-3, threshold 50%,
-  simulasi, dan Grad-CAM opsional.
-- `src/nutrition.py`: pembacaan template TKPI dan kalkulasi porsi.
-- `src/feedback.py`: penambahan umpan balik ke `data/feedback_log.csv`.
+## Arsitektur
+
+- `frontend/`: React + Vite, UI responsif, unggah/kamera, pratinjau, hasil,
+  tabel gizi, dan feedback.
+- `backend/main.py`: FastAPI endpoints untuk health, kelas, inferensi,
+  Grad-CAM, gizi, dan feedback.
+- `src/`: logika Python inferensi, kalkulasi TKPI, dan pencatatan feedback.
+- `models/`: model terlatih dan urutan nama kelas.
+- `data/`: template TKPI dan `feedback_log.csv`.
