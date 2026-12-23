@@ -1,0 +1,13 @@
+.venv
+venv
+env
+node_modules
+frontend/node_modules
+datasets
+notebooks
+scripts
+jalankan_backend_tunnel.bat
+models/best_model.keras
+__pycache__
+*.pyc
+.git

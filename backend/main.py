@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import base64
 import io
+import os
 from pathlib import Path
 from typing import Annotated
 
-import cv2
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
-from src.feedback import FEEDBACK_COLUMNS, FEEDBACK_PATH, save_feedback
+from src.feedback import read_feedback_csv, save_feedback
 from src.inference import (
     CONFIDENCE_THRESHOLD,
     load_class_names,
@@ -41,10 +41,17 @@ app = FastAPI(
     description="API pengenalan makanan, estimasi gizi TKPI, dan umpan balik.",
     version="1.0.0",
 )
+
+_allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "*").strip()
+_allowed_origins = (
+    ["*"]
+    if _allowed_origins_env == "*"
+    else [o.strip() for o in _allowed_origins_env.split(",") if o.strip()]
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=True,
+    allow_origins=_allowed_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -217,15 +224,21 @@ def feedback(request: FeedbackRequest) -> dict:
 def export_feedback(admin: str | None = Query(default=None)) -> Response:
     if admin != "1":
         raise HTTPException(status_code=403, detail="Akses khusus admin.")
-    if FEEDBACK_PATH.is_file() and FEEDBACK_PATH.stat().st_size > 0:
-        content = FEEDBACK_PATH.read_text(encoding="utf-8")
-    else:
-        content = ",".join(FEEDBACK_COLUMNS) + "\n"
+    content = read_feedback_csv()
     return Response(
         content=content,
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": 'attachment; filename="feedback_log.csv"'},
     )
+
+
+def _apply_jet_colormap(heatmap_01: np.ndarray) -> np.ndarray:
+    """Konversi array 2D [0..1] menjadi RGB JET tanpa bergantung pada OpenCV."""
+    v = np.clip(heatmap_01, 0.0, 1.0)
+    r = np.clip(1.5 - np.abs(4.0 * v - 3.0), 0.0, 1.0)
+    g = np.clip(1.5 - np.abs(4.0 * v - 2.0), 0.0, 1.0)
+    b = np.clip(1.5 - np.abs(4.0 * v - 1.0), 0.0, 1.0)
+    return np.uint8(np.stack([r, g, b], axis=-1) * 255.0)
 
 
 @app.post("/api/gradcam")
@@ -249,15 +262,18 @@ async def gradcam(
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
 
-    resized_heatmap = cv2.resize(
-        heatmap,
-        (decoded_image.width, decoded_image.height),
+    heatmap_img = Image.fromarray(np.uint8(np.clip(heatmap, 0.0, 1.0) * 255.0), mode="L")
+    resized_heatmap = (
+        np.asarray(
+            heatmap_img.resize(
+                (decoded_image.width, decoded_image.height),
+                Image.Resampling.BILINEAR,
+            ),
+            dtype=np.float32,
+        )
+        / 255.0
     )
-    colored = cv2.applyColorMap(
-        np.uint8(np.clip(resized_heatmap, 0, 1) * 255),
-        cv2.COLORMAP_JET,
-    )
-    colored = cv2.cvtColor(colored, cv2.COLOR_BGR2RGB)
+    colored = _apply_jet_colormap(resized_heatmap)
     overlay = Image.blend(
         decoded_image,
         Image.fromarray(colored),

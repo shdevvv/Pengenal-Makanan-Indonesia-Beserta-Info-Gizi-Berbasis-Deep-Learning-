@@ -12,6 +12,8 @@ import numpy as np
 from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ONNX_MODEL_PATH = PROJECT_ROOT / "models" / "best_model.onnx"
+GRADCAM_HEAD_PATH = PROJECT_ROOT / "models" / "gradcam_head.npz"
 MODEL_PATH = PROJECT_ROOT / "models" / "best_model.keras"
 CLASS_NAMES_PATH = PROJECT_ROOT / "models" / "class_names.json"
 IMAGE_SIZE = (224, 224)
@@ -41,7 +43,30 @@ def preprocess_image(image: Image.Image) -> np.ndarray:
 
 
 @lru_cache(maxsize=1)
-def _load_model(model_path: str) -> Any | None:
+def _load_onnx_session(model_path: str) -> Any | None:
+    path = Path(model_path)
+    if not path.is_file():
+        return None
+    try:
+        import onnxruntime as ort
+    except ModuleNotFoundError as error:
+        logger.warning("ONNX Runtime belum terpasang: %s", error)
+        return None
+
+    return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+
+
+@lru_cache(maxsize=1)
+def _load_gradcam_head(head_path: str) -> dict[str, np.ndarray] | None:
+    path = Path(head_path)
+    if not path.is_file():
+        return None
+    with np.load(path) as data:
+        return {key: data[key] for key in data.files}
+
+
+@lru_cache(maxsize=1)
+def _load_keras_model(model_path: str) -> Any | None:
     path = Path(model_path)
     if not path.is_file():
         return None
@@ -53,7 +78,7 @@ def _load_model(model_path: str) -> Any | None:
             raise
         global MODEL_LOAD_ERROR
         MODEL_LOAD_ERROR = (
-            "TensorFlow belum terpasang atau instalasinya tidak lengkap. "
+            "Runtime inferensi belum terpasang (onnxruntime/tensorflow). "
             "Jalankan pip install -r requirements.txt, lalu mulai ulang API."
         )
         logger.warning("Model tidak dapat dimuat: %s", error)
@@ -63,11 +88,23 @@ def _load_model(model_path: str) -> Any | None:
 
 
 def load_model(model_path: Path = MODEL_PATH) -> Any | None:
-    """Muat model Keras; kembalikan None bila model atau runtime belum tersedia."""
+    """Muat sesi ONNX (prioritas) atau model Keras sebagai cadangan."""
+    global MODEL_LOAD_ERROR
+    MODEL_LOAD_ERROR = None
+
+    if model_path == MODEL_PATH and ONNX_MODEL_PATH.is_file():
+        session = _load_onnx_session(str(ONNX_MODEL_PATH.resolve()))
+        if session is not None:
+            return session
+
     resolved_path = model_path.resolve()
+    if resolved_path.suffix == ".onnx":
+        return _load_onnx_session(str(resolved_path))
     if not resolved_path.is_file():
+        if not ONNX_MODEL_PATH.is_file():
+            MODEL_LOAD_ERROR = "Berkas model (best_model.onnx / best_model.keras) belum tersedia."
         return None
-    return _load_model(str(resolved_path))
+    return _load_keras_model(str(resolved_path))
 
 
 def model_load_error() -> str | None:
@@ -127,6 +164,13 @@ def simulate_prediction(
     return _format_result(scores, class_names, is_simulation=True)
 
 
+def _run_onnx(session: Any, image_batch: np.ndarray) -> dict[str, np.ndarray]:
+    input_name = session.get_inputs()[0].name
+    output_names = [out.name for out in session.get_outputs()]
+    results = session.run(output_names, {input_name: image_batch})
+    return dict(zip(output_names, results))
+
+
 def predict_image(
     image: Image.Image | None,
     simulation_label: str | None = None,
@@ -141,7 +185,13 @@ def predict_image(
     if image is None:
         raise ValueError("Gambar diperlukan untuk menjalankan model terlatih.")
 
-    output = model.predict(preprocess_image(image), verbose=0)
+    batch = preprocess_image(image)
+    if hasattr(model, "get_inputs"):
+        outputs = _run_onnx(model, batch)
+        output = outputs["probabilities"]
+    else:
+        output = model.predict(batch, verbose=0)
+
     scores = _probabilities(output, len(class_names))
     return _format_result(scores, class_names, is_simulation=False)
 
@@ -153,6 +203,46 @@ def make_gradcam_heatmap(
     active_model = model if model is not None else load_model()
     if active_model is None:
         raise ValueError("Grad-CAM tidak tersedia dalam mode simulasi.")
+
+    image_batch = preprocess_image(image)
+
+    # Jalur cepat & identik untuk ONNX Runtime tanpa ketergantungan TensorFlow
+    if hasattr(active_model, "get_inputs"):
+        head = _load_gradcam_head(str(GRADCAM_HEAD_PATH.resolve()))
+        if head is None:
+            raise ValueError("Parameter kepala Grad-CAM (gradcam_head.npz) belum tersedia.")
+
+        outputs = _run_onnx(active_model, image_batch)
+        if "top_conv" not in outputs:
+            raise ValueError("Model ONNX tidak mengekspor output top_conv untuk Grad-CAM.")
+
+        probs = outputs["probabilities"][0].astype(np.float32)
+        conv_map = outputs["top_conv"][0].astype(np.float32)
+        target_index = int(np.argmax(probs)) if class_index is None else int(class_index)
+
+        gamma = head["gamma"]
+        beta = head["beta"]
+        mean = head["mean"]
+        var = head["var"]
+        eps = float(head["eps"][0])
+
+        inv_std = gamma / np.sqrt(var + eps)
+        z = (conv_map - mean) / np.sqrt(var + eps) * gamma + beta
+        sig = 1.0 / (1.0 + np.exp(-np.clip(z, -60.0, 60.0)))
+        dswish = sig + z * sig * (1.0 - sig)
+
+        dp_dlogit = -probs[target_index] * probs
+        dp_dlogit[target_index] += probs[target_index]
+        dgap = head["dense_w"] @ dp_dlogit
+
+        spatial_size = float(conv_map.shape[0] * conv_map.shape[1])
+        grads = (dgap[None, None, :] / spatial_size) * dswish * inv_std
+        pooled_gradients = np.mean(grads, axis=(0, 1))
+        heatmap = np.maximum(np.sum(conv_map * pooled_gradients, axis=-1), 0.0)
+        maximum = float(np.max(heatmap))
+        if maximum == 0.0:
+            return np.zeros(heatmap.shape, dtype=np.float32)
+        return (heatmap / maximum).astype(np.float32)
 
     import tensorflow as tf
 
@@ -168,7 +258,6 @@ def make_gradcam_heatmap(
         inputs=active_model.inputs,
         outputs=[conv_layers[-1].output, active_model.output],
     )
-    image_batch = preprocess_image(image)
     with tf.GradientTape() as tape:
         conv_output, predictions = grad_model(image_batch, training=False)
         target_index = (

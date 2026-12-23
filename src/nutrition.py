@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import csv
+import io
+import math
 from pathlib import Path
-
-import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 NUTRITION_PATH = PROJECT_ROOT / "data" / "tkpi_gizi.csv"
@@ -17,15 +18,34 @@ REQUIRED_COLUMNS = (
 )
 
 
-def load_nutrition_data(path: Path = NUTRITION_PATH) -> pd.DataFrame:
-    """Baca tabel gizi; baris komentar CSV (diawali #) diabaikan."""
-    frame = pd.read_csv(path, comment="#")
-    missing_columns = set(REQUIRED_COLUMNS).difference(frame.columns)
+def _to_float_or_none(raw: str | None) -> float | None:
+    if raw is None:
+        return None
+    cleaned = raw.strip()
+    if not cleaned:
+        return None
+    try:
+        value = float(cleaned)
+        return value if math.isfinite(value) else None
+    except ValueError:
+        return None
+
+
+def load_nutrition_data(path: Path = NUTRITION_PATH) -> list[dict[str, str]]:
+    """Baca tabel gizi CSV; baris komentar (diawali #) diabaikan."""
+    text = path.read_text(encoding="utf-8")
+    non_comment_lines = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    if not non_comment_lines:
+        raise ValueError(f"Tabel gizi CSV kosong: {path}")
+
+    reader = csv.DictReader(io.StringIO("\n".join(non_comment_lines)))
+    fieldnames = set(reader.fieldnames or [])
+    missing_columns = set(REQUIRED_COLUMNS).difference(fieldnames)
     if missing_columns:
         raise ValueError(
             "Kolom CSV gizi tidak lengkap: " + ", ".join(sorted(missing_columns))
         )
-    return frame
+    return [dict(row) for row in reader]
 
 
 def calculate_nutrition(
@@ -35,31 +55,23 @@ def calculate_nutrition(
     if portion_grams <= 0:
         raise ValueError("Berat porsi harus lebih besar dari 0 gram.")
 
-    matches = load_nutrition_data(path)
-    matches = matches.loc[matches["makanan"] == food_name]
-    if matches.empty:
+    rows = load_nutrition_data(path)
+    match = next((row for row in rows if (row.get("makanan") or "").strip() == food_name), None)
+    if match is None:
         return None
 
-    row = matches.iloc[0]
     nutrients: dict[str, dict[str, float | None]] = {}
     for column in NUTRIENT_COLUMNS:
-        value = pd.to_numeric(pd.Series([row[column]]), errors="coerce").iloc[0]
-        per_100g = None if pd.isna(value) else float(value)
+        per_100g = _to_float_or_none(match.get(column))
         nutrients[column] = {
             "per_100g": per_100g,
-            "portion": (
-                None if per_100g is None else per_100g * portion_grams / 100
-            ),
+            "portion": (None if per_100g is None else per_100g * portion_grams / 100.0),
         }
 
-    code = row["kode_tkpi"]
-    ingredient_name = row["nama_bahan_tkpi"]
     return {
         "food": food_name,
-        "kode_tkpi": "" if pd.isna(code) else str(code),
-        "nama_bahan_tkpi": (
-            "" if pd.isna(ingredient_name) else str(ingredient_name)
-        ),
+        "kode_tkpi": (match.get("kode_tkpi") or "").strip(),
+        "nama_bahan_tkpi": (match.get("nama_bahan_tkpi") or "").strip(),
         "portion_grams": portion_grams,
         "nutrients": nutrients,
     }
